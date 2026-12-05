@@ -65,7 +65,6 @@ command -v brew &>/dev/null && eval "ASDF_DIR=\"$(brew --prefix asdf)/libexec\""
 export ASDF_GOLANG_MOD_VERSION_ENABLED=true
 
 [ -f $ASDF_DIR/asdf.sh ] && . $ASDF_DIR/asdf.sh
-autoload -Uz compinit && compinit
 
 [ -f ~/.asdf/plugins/golang/set-env.zsh ] && . ~/.asdf/plugins/golang/set-env.zsh
 
