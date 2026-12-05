@@ -6,8 +6,6 @@
 #   Matt Button <that.matt.button@gmail.com>
 #
 export ZDOTDIR="$HOME/.zsh"
-export EDITOR="/usr/bin/vim"
-export PATH="$HOME/bin:$HOME/go/bin:$HOME/local/bin:$PATH"
 
 export LC_ALL="en_US.UTF-8"
 export LANG="en_US.UTF-8"
@@ -42,4 +40,4 @@ fi
 
 # go proxy seems to take a long time on my computer
 export GOPROXY=direct
-. "$HOME/.cargo/env"
+export ASDF_GOLANG_MOD_VERSION_ENABLED=true

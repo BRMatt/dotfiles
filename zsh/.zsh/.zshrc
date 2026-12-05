@@ -55,28 +55,19 @@ alias tailscale='/Applications/Tailscale.app/Contents/MacOS/Tailscale'
 # Tools
 #
 
-[ -f ~/.asdf/plugins/golang/set-env.zsh ] && . ~/.asdf/plugins/golang/set-env.zsh
-
-if (( $+commands[go] )); then
-  # Recent versions of go default to ~/go, but it's useful to set this
-  # environment variable to make it easier to cd into the gopath
-  export GOPATH="$(go env GOPATH)"
-  export PATH="$GOPATH/bin:$PATH"
+# asdf golang plugin: sets GOROOT/GOPATH/GOBIN for the active Go version.
+# The plugin re-runs `asdf which go` before every prompt (~15ms each); the Go
+# version only changes with the directory, so run it on cd instead.
+if [[ -s "${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh" ]]; then
+  source "${ASDF_DATA_DIR:-$HOME/.asdf}/plugins/golang/set-env.zsh"
+  add-zsh-hook -d precmd asdf_update_golang_env
+  add-zsh-hook chpwd asdf_update_golang_env
+  asdf_update_golang_env
 fi
-
-export PATH="$HOME/.cargo/bin:$PATH"
 
 (( $+commands[fzf] )) && source <(fzf --zsh)
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[starship] )) && eval "$(starship init zsh)"
-
-command -v brew &>/dev/null && eval "ASDF_DIR=\"$(brew --prefix asdf)/libexec\""
-
-export ASDF_GOLANG_MOD_VERSION_ENABLED=true
-
-[ -f $ASDF_DIR/asdf.sh ] && . $ASDF_DIR/asdf.sh
-
-[ -f ~/.asdf/plugins/golang/set-env.zsh ] && . ~/.asdf/plugins/golang/set-env.zsh
 
 # Machine-specific overrides, not in git.
 [[ -s "$ZDOTDIR/.localrc.zsh" ]] && source "$ZDOTDIR/.localrc.zsh"
