@@ -16,6 +16,33 @@ export NVIM_TUI_ENABLE_TRUE_COLOR=1
 
 [[ -f "/etc/profile" ]] && source /etc/profile
 
+#
+# Completions
+#
+
+# Completions for tools that don't install one into a site-functions dir.
+# Each is generated once and regenerated only when the binary is newer than
+# the cached file, so this costs a few stat()s per shell. Must be on fpath
+# before Prezto's completion module runs compinit.
+() {
+  local dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
+  local -A gen=(
+    docker   'docker completion zsh'
+    kubectl  'kubectl completion zsh'
+    starship 'starship completions zsh'
+  )
+  local cmd out
+  [[ -d "$dir" ]] || mkdir -p "$dir"
+  for cmd in ${(k)gen}; do
+    (( $+commands[$cmd] )) || continue
+    out="$dir/_$cmd"
+    if [[ ! -s "$out" || "${commands[$cmd]:A}" -nt "$out" ]]; then
+      eval "${gen[$cmd]}" >| "$out" 2>/dev/null || rm -f "$out"
+    fi
+  done
+  fpath=("$dir" $fpath)
+}
+
 # Source Prezto.
 if [[ -s "${ZDOTDIR:-$HOME}/.zprezto/init.zsh" ]]; then
   source "${ZDOTDIR:-$HOME}/.zprezto/init.zsh"
