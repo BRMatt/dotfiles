@@ -14,3 +14,5 @@ nvim/shada/*
 plug.vim.old
 .zsh_history
 .zsh_sessions
+nushell/Library/Application Support/nushell/*
+!nushell/Library/Application Support/nushell/config.nu
