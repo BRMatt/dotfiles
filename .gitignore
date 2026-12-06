@@ -16,3 +16,5 @@ plug.vim.old
 .zsh_sessions
 nushell/Library/Application Support/nushell/*
 !nushell/Library/Application Support/nushell/config.nu
+fish/.config/fish/fish_variables
+fish/.config/fish/local.fish
