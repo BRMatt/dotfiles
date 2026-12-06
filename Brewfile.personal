@@ -1,0 +1,12 @@
+# Personal machines only. Loaded by Brewfile.
+
+cask "brave-browser"
+cask "dropbox"
+cask "firefox"
+cask "google-chrome"
+cask "spotify"
+cask "tailscale-app"
+cask "tla+-toolbox"
+cask "virtualbox"
+cask "visual-studio-code"
+cask "whatsapp"

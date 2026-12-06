@@ -1,91 +1,69 @@
-tap "aws/tap"
-tap "bufbuild/buf"
-tap "hashicorp/tap"
-tap "heroku/brew"
-tap "homebrew/bundle"
-tap "homebrew/cask"
-tap "homebrew/cask-fonts"
-tap "homebrew/cask-versions"
-tap "homebrew/core"
-tap "pyroscope-io/brew"
-brew "automake"
-brew "libyaml"
+# Packages for every machine. Machine-specific packages live in
+# Brewfile.<profile>, loaded below. The profile comes from
+# $HOMEBREW_DOTFILES_PROFILE (brew drops other env vars),
+# else ~/.config/dotfiles/profile (one word: personal or work).
+#
+#   echo personal > ~/.config/dotfiles/profile
+#   brew bundle --file ~/dotfiles/Brewfile
+
+# Shells and prompt
+brew "fish"
+brew "nushell"
+brew "starship"
+brew "zoxide"
+brew "zsh"
+
+# Editor
+brew "neovim"
+brew "lua-language-server"
+brew "rust-analyzer"
+brew "typescript-language-server"
+
+# CLI tools
 brew "asdf"
 brew "aspell"
-brew "gdbm"
 brew "awscli"
-brew "bash"
 brew "bat"
-brew "glib"
-brew "pkg-config"
-brew "python@3.9"
-brew "chruby"
-brew "circleci"
-brew "docker"
+brew "buf"
+brew "coreutils"
 brew "fzf"
+brew "gh"
 brew "git"
-brew "guile"
-brew "unbound"
-brew "gnutls"
-brew "gnupg"
-brew "gobject-introspection"
-brew "harfbuzz"
-brew "pango"
 brew "gnuplot"
-brew "librsvg"
 brew "graphviz"
 brew "grpcurl"
 brew "htop"
 brew "hugo"
 brew "jq"
-brew "krb5"
-brew "libpq"
-brew "libxml2"
 brew "mkcert"
-brew "neovim"
-brew "lua-language-server"
-brew "rust-analyzer"
-brew "typescript-language-server"
 brew "nmap"
 brew "node"
-brew "nushell"
 brew "ripgrep"
-brew "ruby-install"
-brew "ssh-copy-id"
-brew "starship"
 brew "stow"
-brew "tbb"
-brew "sysdig"
-brew "telnet"
-brew "the_silver_searcher"
-brew "tmux"
 brew "watch"
 brew "wget"
-brew "yarn"
-brew "zoxide"
-brew "zsh"
-brew "zsh-history-substring-search"
-brew "bufbuild/buf/buf"
-brew "hashicorp/tap/nomad"
-brew "hashicorp/tap/terraform"
-brew "hashicorp/tap/waypoint"
-brew "heroku/brew/heroku"
-brew "pyroscope-io/brew/pyroscope"
-cask "alfred"
-cask "aws-vault"
-cask "dash"
-cask "dropbox"
+
+# Apps
+cask "1password"
+cask "docker-desktop"
+cask "ghostty"
+cask "obsidian"
+cask "raycast"
+cask "rex-app"
+
+# Fonts
 cask "font-hack-nerd-font"
 cask "font-meslo-lg"
 cask "font-meslo-lg-nerd-font"
-cask "iterm2"
-cask "itsycal"
-cask "spotify"
-cask "tableplus"
-cask "thingsmacsandboxhelper"
-cask "tuple"
-cask "vagrant"
-cask "virtualbox"
-cask "visual-studio-code"
-cask "whatsapp"
-cask "zoom"
+
+profile_file = File.expand_path("~/.config/dotfiles/profile")
+profile = ENV["HOMEBREW_DOTFILES_PROFILE"].to_s.strip
+profile = File.read(profile_file).strip if profile.empty? && File.exist?(profile_file)
+
+if profile.nil? || profile.empty?
+  warn "Brewfile: no profile set, installing core packages only (see top of #{__FILE__})"
+else
+  path = File.join(File.dirname(__FILE__), "Brewfile.#{profile}")
+  abort "Brewfile: unknown profile #{profile.inspect}: #{path} does not exist" unless File.exist?(path)
+  instance_eval(File.read(path), path)
+end
