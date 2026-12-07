@@ -23,3 +23,10 @@ For `claude`, create the commands directory first so stow links only
 ```console
 $ mkdir -p ~/.claude/commands && stow claude
 ```
+
+For `git`, create `~/.gitconfig` as a local file that includes the shared
+config, so `git config --global` writes stay out of this repo:
+
+```console
+$ printf '[include]\n\tpath = ~/.gitconfig.shared\n' > ~/.gitconfig && stow git
+```
