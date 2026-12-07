@@ -1,4 +1,5 @@
 ---
+name: fork-pane
 description: Fork this conversation into a new Rex pane
 allowed-tools: Bash(rex split:*)
 ---
