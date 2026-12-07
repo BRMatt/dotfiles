@@ -9,3 +9,5 @@
 .tddium*
 .tddium
 .vscode
+
+**/.claude/settings.local.json
