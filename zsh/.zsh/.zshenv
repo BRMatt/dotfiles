@@ -28,3 +28,6 @@ export ASDF_GOLANG_MOD_VERSION_ENABLED=true
 if [[ "$SHLVL" -eq 1 && ! -o LOGIN && -s "$ZDOTDIR/.zprofile" ]]; then
   source "$ZDOTDIR/.zprofile"
 fi
+
+# Machine-specific environment, not in git.
+[[ -s "$ZDOTDIR/.localenv.zsh" ]] && source "$ZDOTDIR/.localenv.zsh"

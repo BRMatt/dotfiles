@@ -36,6 +36,9 @@
   fpath=("$dir" $fpath)
 }
 
+# Machine-specific setup that must run before compinit (e.g. extra fpath), not in git.
+[[ -s "$ZDOTDIR/.localrc.pre.zsh" ]] && source "$ZDOTDIR/.localrc.pre.zsh"
+
 #
 # Prezto (its completion module runs compinit; don't call compinit again)
 #
