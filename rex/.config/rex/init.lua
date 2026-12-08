@@ -103,11 +103,7 @@ rex.action{
     })
     if err ~= nil then error(err, 0) end
 
-    _, err = rex.client.perform{
-      action = "session.select",
-      args   = { session_id = session.session_id },
-    }
-    if err ~= nil then error(err, 0) end
+    rex.client.queue("session.select", { session_id = session.session_id })
     return { block_id = session.initial_windows[1].block_ids[1] }
   end,
 }
