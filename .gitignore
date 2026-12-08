@@ -11,3 +11,4 @@ nushell/Library/Application Support/nushell/*
 fish/.config/fish/fish_variables
 fish/.config/fish/local.fish
 /.claude/
+rex/.config/**/*local.lua

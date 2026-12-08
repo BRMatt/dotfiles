@@ -14,7 +14,7 @@ $ sudo apt install stow
 Then install the dotfiles you want:
 
 ```console
-$ stow nvim zsh claude
+$ stow nvim zsh claude rex
 ```
 
 `.stowrc` turns off folding, so stow links individual files rather than
@@ -33,4 +33,14 @@ config, so `git config --global` writes stay out of this repo:
 
 ```console
 $ printf '[include]\n\tpath = ~/.gitconfig.shared\n' > ~/.gitconfig && stow git
+```
+
+For `rex`, put machine-specific config in `~/.config/rex/local.lua`, which
+isn't tracked. It can bind keys and define actions, and return a table that
+overrides the settings at the top of `init.lua`:
+
+```lua
+return {
+  project_dir = os.getenv("HOME") .. "/src/my-project",
+}
 ```
