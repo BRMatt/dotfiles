@@ -17,6 +17,10 @@ Then install the dotfiles you want:
 $ stow nvim zsh claude
 ```
 
+`.stowrc` turns off folding, so stow links individual files rather than
+whole directories like `~/.config`. Otherwise apps that write to a linked
+directory write into this repo.
+
 For `claude`, create the commands directory first so stow links only
 `commands/personal` and leaves any org-managed commands alone:
 
